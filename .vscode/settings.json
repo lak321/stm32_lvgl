@@ -1,0 +1,30 @@
+{
+    "C_Cpp.default.compilerPath": "C:/Tools/ARM_GCC/bin/arm-none-eabi-gcc.exe",
+    "C_Cpp.default.intelliSenseMode": "gcc-arm",
+    "C_Cpp.default.defines": ["STM32F10X_HD", "USE_STDPERIPH_DRIVER", "__GNUC__"],
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/CORE",
+        "${workspaceFolder}/STM32F10x_FWLib/inc",
+        "${workspaceFolder}/USER",
+        "${workspaceFolder}/SYSTEM/delay",
+        "${workspaceFolder}/SYSTEM/sys",
+        "${workspaceFolder}/SYSTEM/usart",
+        "${workspaceFolder}/HARDWARE/LED",
+        "${workspaceFolder}/HARDWARE/LCD",
+        "${workspaceFolder}/HARDWARE/SPI",
+        "${workspaceFolder}/HARDWARE/DMA",
+        "${workspaceFolder}/HARDWARE/TOUCH",
+        "${workspaceFolder}/HARDWARE/GUI"
+    ],
+    "C_Cpp.default.forcedInclude": ["${workspaceFolder}/USER/stm32f10x_conf.h"],
+    "C_Cpp.default.browse.limitSymbolsToIncludedHeaders": false,
+    "files.encoding": "utf8",
+    "files.autoGuessEncoding": true,
+    "files.associations": {
+        "*.c": "c",
+        "*.h": "c",
+        "*.s": "asm",
+        "*.ld": "linker",
+        "*.uvprojx": "xml"
+    }
+}

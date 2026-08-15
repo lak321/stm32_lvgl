@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>鱼缸控制器 · 全界面效果图 (160x128)</title>
+<style>
+  :root{
+    --bg:#1a1a2e; --card:#16213e; --accent:#00d2ff; --text:#ffffff;
+    --dim:#8888aa; --green:#4caf50; --red:#f44336; --orange:#ff9800;
+    --track:#333355; --item:#1e1e3a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0d0d1a;font-family:"Microsoft YaHei",sans-serif;padding:30px;color:#fff}
+  h1{text-align:center;font-size:24px;color:var(--accent);margin-bottom:6px;letter-spacing:2px}
+  .sub{text-align:center;color:#666;font-size:13px;margin-bottom:30px}
+  .grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:flex-start}
+  .page{width:480px}
+  .page-label{text-align:center;color:#bbb;font-size:14px;margin-bottom:8px;padding-top:10px}
+  .page-label small{color:#666}
+  .scr{width:480px;height:384px;position:relative;border-radius:10px;
+       box-shadow:0 8px 30px rgba(0,0,0,.6);overflow:hidden;background:var(--bg)}
+  .card{background:var(--card);border-radius:4px;position:absolute}
+  .fs16{font-size:48px;line-height:1}
+  .fs14{font-size:42px;line-height:1}
+  .fs12{font-size:36px;line-height:1}
+  .fs10{font-size:30px;line-height:1}
+  .c-text{color:var(--text)} .c-dim{color:var(--dim)}
+  .c-accent{color:var(--accent)} .c-orange{color:var(--orange)}
+  .c-green{color:var(--green)} .c-red{color:var(--red)}
+  .btn{position:absolute;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#0d0d1a}
+  .bubble{width:170px;height:170px;border-radius:50%;background:var(--card);margin:0 auto;
+          display:flex;align-items:center;justify-content:center}
+  .bubble svg{width:90px;height:90px}
+  .icon-name{position:absolute;top:250px;left:0;width:100%;text-align:center}
+  .icon-sta{position:absolute;top:300px;left:0;width:100%;text-align:center}
+  .hint{position:absolute;bottom:24px;left:0;width:100%;text-align:center}
+  /* 分页指示器 */
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#333}
+  .dot.on{background:var(--accent)}
+</style>
+</head>
+<body>
+  <h1>🐟 鱼缸控制器 · 全界面效果图</h1>
+  <div class="sub">STM32F103ZET6 · 1.8" LCD (160×128) · LVGL v8.3 · 3× 放大</div>
+
+  <div class="grid">
+
+    <!-- ============ 1. 欢迎页 ============ -->
+    <div class="page">
+      <div class="page-label">① 欢迎页 PAGE_WELCOME <small>· 启动时显示 5 秒</small></div>
+      <div class="scr">
+        <div class="c-accent fs14" style="position:absolute;top:60px;left:0;width:100%;text-align:center">鱼缸控制器</div>
+        <div class="c-dim fs10" style="position:absolute;top:135px;left:0;width:100%;text-align:center">系统启动中</div>
+        <div style="position:absolute;top:192px;left:170px;width:140px;height:8px;background:var(--card);border-radius:2px;overflow:hidden">
+          <div style="width:70%;height:100%;background:var(--accent)"></div>
+        </div>
+        <div class="c-dim fs10" style="position:absolute;bottom:30px;left:0;width:100%;text-align:center">V1.0</div>
+      </div>
+      <div class="dots"><div class="dot on"></div></div>
+    </div>
+
+    <!-- ============ 2. 数据总览页 (tile 0) ============ -->
+    <div class="page">
+      <div class="page-label">② 主界面 · 数据总览 PAGE_MAIN / tile 0 <small>· 首页，左滑进入图标页</small></div>
+      <div class="scr">
+        <div class="fs16 c-text" style="position:absolute;top:12px;left:15px">14:28:05</div>
+        <div class="btn" style="top:9px;left:387px;width:84px;height:84px;background:var(--card)">⚙</div>
+        <div class="fs14 c-orange" style="position:absolute;top:108px;left:15px">26.5°C</div>
+        <div class="fs14 c-accent" style="position:absolute;top:108px;left:250px">pH 7.2</div>
+        <div class="fs14 c-text" style="position:absolute;top:174px;left:15px">TDS 128</div>
+        <div class="fs14 c-text" style="position:absolute;top:174px;left:250px">水位 80%</div>
+        <div class="fs14 c-green" style="position:absolute;top:240px;left:15px">● 鱼缸灯 开</div>
+        <div class="fs14 c-red"   style="position:absolute;top:240px;left:250px">● CO2 关</div>
+        <div class="fs14 c-green" style="position:absolute;top:306px;left:15px">● 氧气泵 开</div>
+        <div class="fs14 c-red"   style="position:absolute;top:306px;left:250px">● 过滤 关</div>
+      </div>
+      <div class="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+
+    <!-- ============ 3. 二氧化碳图标页 ============ -->
+    <div class="page">
+      <div class="page-label">③ 二氧化碳 PAGE_MAIN / tile 1 <small>· 点击开关</small></div>
+      <div class="scr">
+        <div style="position:absolute;top:40px;left:155px" class="bubble">
+          <svg viewBox="0 0 48 48" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round">
+            <ellipse cx="24" cy="30" rx="13" ry="12" fill="rgba(76,175,80,.15)"/>
+            <ellipse cx="18" cy="26" rx="6" ry="5" fill="var(--green)" opacity=".4"/>
+            <path d="M24 12v-4M19 13l-2-3M29 13l2-3" stroke="var(--green)" stroke-width="2"/>
+            <text x="16" y="36" fill="var(--green)" stroke="none" font-size="11" font-weight="bold">CO₂</text>
+          </svg>
+        </div>
+        <div class="icon-name c-text fs14">二氧化碳</div>
+        <div class="icon-sta c-green fs14">已开启</div>
+        <div class="hint c-dim fs10">◀ 滑动翻页 ▶</div>
+      </div>
+    </div>
+
+    <!-- ============ 4. 鱼缸灯图标页 ============ -->
+    <div class="page">
+      <div class="page-label">④ 鱼缸灯 PAGE_MAIN / tile 2 <small>· 点击开关</small></div>
+      <div class="scr">
+        <div style="position:absolute;top:40px;left:155px" class="bubble">
+          <svg viewBox="0 0 48 48" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 4c-6 0-11 4.5-11 10.5 0 4 2 7 4 9v4h14v-4c2-2 4-5 4-9C35 8.5 30 4 24 4z" fill="rgba(255,152,0,.15)"/>
+            <path d="M24 36v4M24 44v2M18 40h12" stroke-width="2.5"/>
+            <circle cx="24" cy="18" r="4" fill="var(--orange)"/>
+          </svg>
+        </div>
+        <div class="icon-name c-text fs14">鱼缸灯</div>
+        <div class="icon-sta c-red fs14">已关闭</div>
+        <div class="hint c-dim fs10">◀ 滑动翻页 ▶</div>
+      </div>
+    </div>
+
+    <!-- ============ 5. 氧气泵图标页 ============ -->
+    <div class="page">
+      <div class="page-label">⑤ 氧气泵 PAGE_MAIN / tile 3 <small>· 点击开关</small></div>
+      <div class="scr">
+        <div style="position:absolute;top:40px;left:155px" class="bubble">
+          <svg viewBox="0 0 48 48" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="18" cy="30" r="10" fill="rgba(0,210,255,.15)"/>
+            <circle cx="18" cy="30" r="4.5" fill="var(--accent)"/>
+            <circle cx="32" cy="20" r="7" fill="rgba(0,210,255,.12)"/>
+            <circle cx="33" cy="19" r="2.5" fill="var(--accent)"/>
+            <circle cx="30" cy="40" r="5" fill="rgba(0,210,255,.1)"/>
+            <path d="M18 16c0-3-2-4-4-3M24 13c0-4-3-5-5-4" stroke="var(--accent)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="icon-name c-text fs14">氧气泵</div>
+        <div class="icon-sta c-green fs14">已开启</div>
+        <div class="hint c-dim fs10">◀ 滑动翻页 ▶</div>
+      </div>
+    </div>
+
+    <!-- ============ 6. 鱼缸过滤图标页 ============ -->
+    <div class="page">
+      <div class="page-label">⑥ 鱼缸过滤 PAGE_MAIN / tile 4 <small>· 点击开关</small></div>
+      <div class="scr">
+        <div style="position:absolute;top:40px;left:155px" class="bubble">
+          <svg viewBox="0 0 48 48" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 6c6 8 11 13 11 20a11 11 0 0 1-22 0c0-7 5-12 11-20z" fill="rgba(0,210,255,.15)"/>
+            <path d="M24 44c-4-5-7-9-7-13 0-3 1-5 3-6" stroke-width="2"/>
+            <circle cx="24" cy="26" r="3" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="icon-name c-text fs14">鱼缸过滤</div>
+        <div class="icon-sta c-red fs14">已关闭</div>
+        <div class="hint c-dim fs10">◀ 滑动翻页 ▶</div>
+      </div>
+    </div>
+
+    <!-- ============ 7. 鱼缸加热图标页 ============ -->
+    <div class="page">
+      <div class="page-label">⑦ 鱼缸加热 PAGE_MAIN / tile 5 <small>· 点击开关</small></div>
+      <div class="scr">
+        <div style="position:absolute;top:40px;left:155px" class="bubble">
+          <svg viewBox="0 0 48 48" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 30a8 8 0 0 0 12 0c0-4-3-6-3-10 0-4 2-7 2-10-6 2-10 7-10 13 0 3-1 4-1 7z" fill="rgba(244,67,54,.15)"/>
+            <circle cx="24" cy="30" r="4" fill="var(--red)"/>
+            <path d="M24 44v-8" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="icon-name c-text fs14">鱼缸加热</div>
+        <div class="icon-sta c-green fs14">已开启</div>
+        <div class="hint c-dim fs10">◀ 滑动翻页 ▶</div>
+      </div>
+    </div>
+
+    <!-- ============ 8. 设置图标页 ============ -->
+    <div class="page">
+      <div class="page-label">⑧ 设置 PAGE_MAIN / tile 6 <small>· 点击进入设置界面</small></div>
+      <div class="scr">
+        <div style="position:absolute;top:40px;left:155px" class="bubble">
+          <svg viewBox="0 0 48 48" fill="none" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="24" r="7" fill="rgba(136,136,170,.15)"/>
+            <circle cx="24" cy="24" r="2.5" fill="var(--dim)"/>
+            <path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="icon-name c-text fs14">设置</div>
+        <div class="icon-sta c-dim fs12">点击进入</div>
+        <div class="hint c-dim fs10">◀ 滑动翻页 ▶</div>
+      </div>
+    </div>
+
+    <!-- ============ 9. 设置页 ============ -->
+    <div class="page">
+      <div class="page-label">⑨ 设置页 PAGE_SETTINGS <small>· 设置图标进入</small></div>
+      <div class="scr">
+        <div class="fs12 c-accent" style="position:absolute;top:15px;left:15px">&lt; 返回</div>
+        <div class="fs14 c-text" style="position:absolute;top:15px;left:0;width:100%;text-align:center">设置</div>
+        <div class="card" style="top:60px;left:63px;width:354px;height:384px;border-radius:8px;overflow:hidden">
+          <div style="height:50px;background:var(--item);display:flex;align-items:center;padding-left:15px;font-size:28px;color:var(--accent)">设置时间</div>
+          <div style="height:50px;display:flex;align-items:center;padding-left:15px;font-size:28px">鱼缸灯</div>
+          <div style="height:50px;background:var(--item);display:flex;align-items:center;padding-left:15px;font-size:28px">CO2</div>
+          <div style="height:50px;display:flex;align-items:center;padding-left:15px;font-size:28px">氧气泵</div>
+          <div style="height:50px;background:var(--item);display:flex;align-items:center;padding-left:15px;font-size:28px">过滤泵</div>
+          <div style="height:50px;display:flex;align-items:center;padding-left:15px;font-size:28px">温度报警</div>
+          <div style="height:50px;background:var(--item);display:flex;align-items:center;padding-left:15px;font-size:28px">pH 报警</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 10. 时间设置页 ============ -->
+    <div class="page">
+      <div class="page-label">⑩ 时间设置 PAGE_TIME_SET <small>· 设置页 → 设置时间</small></div>
+      <div class="scr">
+        <div class="fs12 c-accent" style="position:absolute;top:15px;left:15px">&lt; 返回</div>
+        <div class="fs14 c-text" style="position:absolute;top:15px;left:0;width:100%;text-align:center">设置时间</div>
+        <!-- 6 字段: 左列 年月日, 右列 时分秒 -->
+        <div class="fs12 c-dim" style="position:absolute;top:96px;left:30px">年</div>
+        <div class="fs14 c-accent" style="position:absolute;top:96px;left:114px">2026</div>
+        <div class="fs12 c-dim" style="position:absolute;top:162px;left:30px">月</div>
+        <div class="fs14 c-text" style="position:absolute;top:162px;left:114px">06</div>
+        <div class="fs12 c-dim" style="position:absolute;top:228px;left:30px">日</div>
+        <div class="fs14 c-text" style="position:absolute;top:228px;left:114px">25</div>
+        <div class="fs12 c-dim" style="position:absolute;top:96px;left:240px">时</div>
+        <div class="fs14 c-text" style="position:absolute;top:96px;left:324px">14</div>
+        <div class="fs12 c-dim" style="position:absolute;top:162px;left:240px">分</div>
+        <div class="fs14 c-text" style="position:absolute;top:162px;left:324px">28</div>
+        <div class="fs12 c-dim" style="position:absolute;top:228px;left:240px">秒</div>
+        <div class="fs14 c-text" style="position:absolute;top:228px;left:324px">00</div>
+        <!-- 按钮行 -->
+        <div class="btn" style="top:303px;left:6px;width:138px;height:72px;background:var(--card);color:var(--text)">下一项</div>
+        <div class="btn" style="top:303px;left:150px;width:90px;height:72px;background:var(--green)">+</div>
+        <div class="btn" style="top:303px;left:246px;width:90px;height:72px;background:var(--red)">−</div>
+        <div class="btn" style="top:303px;left:345px;width:126px;height:72px;background:var(--accent)">保存</div>
+      </div>
+    </div>
+
+    <!-- ============ 11. 屏保 ============ -->
+    <div class="page">
+      <div class="page-label">⑪ 屏保 PAGE_SCREENSAVER <small>· 120 秒无操作后</small></div>
+      <div class="scr" style="background:#0d0d1a">
+        <div class="fs16 c-text" style="position:absolute;top:152px;left:0;width:100%;text-align:center">14:28</div>
+        <div class="fs12 c-dim" style="position:absolute;top:212px;left:0;width:100%;text-align:center">26.5°C&nbsp;&nbsp;pH 7.2</div>
+        <div class="c-dim fs10" style="position:absolute;bottom:30px;left:0;width:100%;text-align:center">点击唤醒</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;color:#555;font-size:13px;margin-top:50px">
+    基于 HARDWARE/GUI/GUI_App.c 真实代码绘制 · 160×128 逻辑像素 · 3× 放大
+  </div>
+</body>
+</html>

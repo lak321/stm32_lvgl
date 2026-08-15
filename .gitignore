@@ -1,0 +1,23 @@
+# ===== 构建产物 (Keil / GCC) =====
+OBJ/
+OBJ_GCC/
+*.o
+*.d
+*.map
+*.hex
+*.axf
+*.bin
+*.lst
+*.crf
+*.lnp
+*.sct
+*.htm
+*.bak
+
+# ===== 系统/临时 =====
+Thumbs.db
+Desktop.ini
+*.log
+
+# 废弃的全量字库 (15MB, 当前用 my_font_chinese.c)
+LVGL/src/font/my_font_simsun_16.c

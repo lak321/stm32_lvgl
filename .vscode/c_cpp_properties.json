@@ -1,0 +1,28 @@
+{
+    "configurations": [
+        {
+            "name": "ARM GCC",
+            "includePath": [
+                "${workspaceFolder}/CORE",
+                "${workspaceFolder}/STM32F10x_FWLib/inc",
+                "${workspaceFolder}/USER",
+                "${workspaceFolder}/SYSTEM/delay",
+                "${workspaceFolder}/SYSTEM/sys",
+                "${workspaceFolder}/SYSTEM/usart",
+                "${workspaceFolder}/HARDWARE/LED",
+                "${workspaceFolder}/HARDWARE/LCD",
+                "${workspaceFolder}/HARDWARE/SPI",
+                "${workspaceFolder}/HARDWARE/DMA",
+                "${workspaceFolder}/HARDWARE/TOUCH"
+            ],
+            "defines": [
+                "USE_STDPERIPH_DRIVER",
+                "STM32F10X_HD"
+            ],
+            "compilerPath": "C:/Tools/ARM_GCC/bin/arm-none-eabi-gcc.exe",
+            "cStandard": "c99",
+            "intelliSenseMode": "gcc-arm"
+        }
+    ],
+    "version": 4
+}
