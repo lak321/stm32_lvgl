@@ -104,7 +104,49 @@ pc_simulator 是嵌入式 GUI 的 PC 模拟环境 (SDL 窗口 160x128 x3 放大)
 - **每次程序有改动 (功能/界面/图标/bug 修复), 版本号 +0.1**, 与代码改动一起提交。
 - 显示: 启动页 V1.x 标签。
 
+## Git 版本控制 (2026-08-15 起)
+
+- 工程根目录已有 git 仓库 (首次提交 09592ca)。**每次程序改动完成并验证通过后,
+  自动 git commit**, 提交信息格式: `V1.x: 本次改动摘要`。
+- 提交时机: GUI 改动模拟器验证通过 + 双工具链编译通过后, 与版本号更新一起提交。
+- 构建产物不入库 (.gitignore 已排除 OBJ/OBJ_GCC/hex 等); 废弃的 15MB 全量字库
+  my_font_simsun_16.c 不入库。
+- GitHub 远程未配置 (网络问题挂起); 配置后推送到 lak321 的仓库。
+
 ## 时间设置
 
 - RTC 驱动: HARDWARE/RTC/rtc.c, 时钟源 LSE 优先 / LSI 回退。
 - 设置页 → 设置时间 → 用 +/- 调整年月日时分秒。
+
+## DSH 持久插件开发经验 (2026-08-15, 鱼缸控制器文件树)
+
+工程文件树 = 两个持久插件 (安装在 `C:\Users\35391\.dsh\profiles\node_modules\@deepseek-ai\`):
+- `dsh-filetree` (Host): 注册 `/api/filetree` HTTP 路由 (list/read/write, 用 fs service)
+- `dsh-client-ui-filetree` (Client): 会话视图 **"文件"页签** (conversation.view, id=files,
+  order=20, label=文件): 目录树 + VSCode 风格编辑器 (C 语法高亮/行号/自动缩进/状态栏),
+  根目录 = 会话 cwd (切换工程自动跟随)
+- 启用: `C:\Users\35391\.dsh\profiles\web\cordis.patch.yml` 的 insert 两行
+- **不改 sidebar.workspaces** (保留原工作区/会话浏览, 可切换工程)
+
+**分享仓库 (2026-08-15 起)**: `C:\Users\35391\Desktop\鱼缸控制器\dsh-filetree\`
+- 已整理通用版 + README + MIT LICENSE + install 配置示例, 首次提交 ba2f87e
+- **待办: 推 GitHub** (等网络恢复, 用户在 GitHub 建空仓库 `dsh-filetree` 后告诉我地址推送);
+  之后可 PR awesome-dsh-plugin / 提交 WhaleHub 插件市场
+- **注意**: host 插件曾被人为改成硬编码 stm32_lvgl 路径, 分享/通用版必须用
+  fs.resolve 相对工作区或客户端绝对路径 (cwd 跟随), 禁用固定 ROOT
+
+**踩过的坑 (必须遵守)**:
+1. **single slot shadow 必须用更低 priority**: `sidebar.workspaces` 是 single slot,
+   shipped (x6) 已在 priority 0 注册; 新插件若也 priority 0 → loader 报
+   "already has a registration at priority 0 — register at a different priority
+   to shadow it (lowest renders)" → **整个 loader entry 加载失败**。
+   解法: 注册时 `{ name: 'sidebar.workspaces', priority: -1 }` (负数, 最低渲染)。
+2. **client 插件必须导出 `exports.inject` (依赖列表)**: 如 `const inject = ["slots"]`,
+   否则 ctx.slots 不可用, apply 静默失效。
+3. **client.js 是 `window.__ModuleLoader__.load({id, factory})` 格式**, factory 内
+   `require("react")` 等; 导出 `exports.apply` / `exports.inject`。
+4. **动态 Cordis 插件 (临时) 的 UI 刷新页面后丢失**, 且 DSH 进程重启后定义消失;
+   持久功能必须做成正式插件包 + cordis.patch.yml 启用。
+5. **改持久插件 client.js 后无需重建 Web 包**, HTTP 拉取即新内容, 但 loader 启动
+   时加载失败需要**重启 DSH** (杀 node dsh 进程 + `npx -y @deepseek-ai/dsh web`)。
+6. 重启 DSH 会中断当前会话 (agent 可能失联), 重启前先确认代码正确。
